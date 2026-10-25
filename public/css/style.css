@@ -141,9 +141,6 @@ a {
     color: var(--link-color);
 }
 
-/* External links (rehype-external-links adds target="_blank" to every
-   external link in rendered markdown; [slug].astro's url field does the
-   same manually) get a small north-east arrow. */
 a[target="_blank"]::after {
     content: "↗";
 }
@@ -190,9 +187,6 @@ hr {
     margin: var(--spacing) 0;
 }
 
-/* Shared look for the site's two text panels (#text-container on the home
-   page, #project-detail-info on a project's detail page) - each of those
-   IDs sets its own position/sizing since they differ slightly. */
 .info-box {
     padding: 0.7rem 2rem 0.7rem 0.7rem;
     overflow-y: auto;
@@ -250,11 +244,6 @@ hr {
     }
 }
 
-/* Base layout: #text-container is the left half of the screen, permanently
-   (see body's fixed/full-viewport siblings below); #image-container is the
-   right half and holds one curtain column by default, two on very wide
-   screens (see the min-width: 1800px query). Both use the same fixed,
-   edge-anchored technique so neither needs a wrapping flex parent. */
 #text-container {
     position: fixed;
     inset: 0;
@@ -325,9 +314,6 @@ hr {
     }
 }
 
-/* Landscape images are rotated upright so every curtain slot stays
-   portrait-framed. Width/height are swapped pre-rotation (to the column's
-   height/width) then rotated back into the column's footprint. */
 .curtain-column img.rotated {
     width: 100vh;
     height: 50vw;
@@ -369,9 +355,6 @@ hr {
     display: flex;
 }
 
-/* The detail view's own 50/50 column split, matching #text-container /
-   #image-container on the home page - .info-box provides the shared look
-   (background, border-top, padding, scrolling, paragraph width cap). */
 #project-detail-info {
     position: static;
     width: 50vw;
@@ -436,9 +419,6 @@ hr {
     display: none;
 }
 
-/* The first image stands alone at the top, capped so it never overwhelms
-   the column; the rest flow into a masonry-like column layout (2 columns
-   only once the viewport is wide enough for that to still look right). */
 #project-detail-first-image {
     max-width: 900px;
 }
@@ -480,8 +460,6 @@ hr {
 }
 
 @media (max-width: 1000px) {
-    /* No curtain on mobile - projects are only reachable via the list in
-       #text-container, which takes the full screen. */
     #text-container {
         width: 100vw;
     }
@@ -498,9 +476,6 @@ hr {
         display: block;
     }
 
-    /* Stack the detail view's text/gallery in one scroll context (text
-       first, then images) instead of splitting 50/50 with independent
-       scroll areas. */
     #project-detail.open {
         flex-direction: column;
         overflow-y: auto;
