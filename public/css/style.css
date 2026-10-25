@@ -1,505 +1,450 @@
 @font-face {
-    font-family: "GTPMT";
-    src: url("../fonts/GT-Pressura-Mono-Text.woff2") format("woff2"),
-    url("../fonts/GT-Pressura-Mono-Text.woff") format("woff");
-    font-weight: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "GTPMT sans-serif";
-    src: url("../fonts/GTPressuraLCGV-Text.woff2") format("woff2");
-    font-weight: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Maple";
-    src: url("../fonts/MapleMono-Light.ttf.woff2") format("woff2");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Maple";
-    src: url("../fonts/MapleMono-LightItalic.ttf.woff2") format("woff2");
-    font-weight: normal;
-    font-style: italic;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Panchi";
-    src: url("../fonts/Panchi-Mono.otf") format("opentype");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-/*TODO: remove unused fonts after deciding*/
-@font-face {
-    font-family: "GTPMT";
-    src: url("../fonts/GT-Pressura-Mono-Text-Italic.woff2") format("woff2"),
-    url("../fonts/GT-Pressura-Mono-Text-Italic.woff") format("woff");
-    font-weight: normal;
-    font-style: italic;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Libertine";
-    src: url("../fonts/LinLibertine.woff2") format("woff2");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Libertine";
-    src: url("../fonts/LinLibertineI.woff2") format("woff2");
-    font-weight: normal;
-    font-style: italic;
-    font-display: swap;
+  font-family: "Panchi";
+  src: url("../fonts/Panchi-Mono.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 :root {
-    --background-color: rgb(247, 247, 247);
-    --background-color-contrast: white;
-    --text-color: #000000;
-    --link-color: var(--text-color);
-    --image-background-color: rgb(209, 243, 89);
-    --spacing: .7rem;
-    --spacing-lg: 1.2rem;
-    --neg-spacing: -0.7rem;
-
+  --background-color: rgb(247, 247, 247);
+  --background-color-contrast: white;
+  --text-color: #000000;
+  --link-color: var(--text-color);
+  --image-background-color: rgb(209, 243, 89);
+  --spacing: 0.7rem;
+  --spacing-lg: 1.2rem;
+  --neg-spacing: -0.7rem;
 }
 
 @media (prefers-color-scheme: dark) {
-    :root {
-        --background-color: #181818;
-        --background-color-contrast: black;
-        --text-color: #dfecf1;
-        --link-color: rgb(247, 247, 247);
-        --image-background-color: rgb(193, 194, 187);
-    }
+  :root {
+    --background-color: #181818;
+    --background-color-contrast: black;
+    --text-color: #dfecf1;
+    --link-color: rgb(247, 247, 247);
+    --image-background-color: rgb(193, 194, 187);
+  }
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 *::selection {
-    background-color: #b99a00;
-    color: #d20000;
+  background-color: #b99a00;
+  color: #d20000;
 }
 
 *::-moz-selection {
-    background-color: #b99a00;
-    color: #d20000;
+  background-color: #b99a00;
+  color: #d20000;
 }
 
 .projects-list *::selection {
-    background-color: #8816b4;
-    color: #f64900;
+  background-color: #8816b4;
+  color: #f64900;
 }
 
 .projects-list *::-moz-selection {
-    background-color: #b99a00;
-    color: #d20000;
+  background-color: #b99a00;
+  color: #d20000;
 }
 
 html {
-    font-size: 125%;
-    scrollbar-width: none;
-    letter-spacing: -.018rem;
-    background-color: var(--background-color);
-    overscroll-behavior: none;
+  font-size: 125%;
+  scrollbar-width: none;
+  letter-spacing: -0.018rem;
+  background-color: var(--background-color);
+  overscroll-behavior: none;
 }
 
 body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: "Panchi", ui-monospace, serif;
-    /*font-family: serif;*/
-    line-height: 120%;
-    background-color: var(--background-color);
-    color: var(--text-color);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Panchi", ui-monospace, serif;
+  /*font-family: serif;*/
+  line-height: 120%;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
-p, h1, h2, h3, h4, h5 {
-    font-size: 1rem;
-    font-weight: normal;
-    text-wrap: pretty;
+p,
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-size: 1rem;
+  font-weight: normal;
+  text-wrap: pretty;
 }
 
 a {
-    color: var(--link-color);
+  color: var(--link-color);
 }
 
 a[target="_blank"]::after {
-    content: "↗";
+  content: "↗";
 }
 
 ul {
-    padding-left: var(--spacing);
+  padding-left: var(--spacing);
 
-    li {
-        padding: .1rem;
-        text-indent: var(--neg-spacing);
-        margin-left: var(--spacing);
+  li {
+    padding: 0.1rem;
+    text-indent: var(--neg-spacing);
+    margin-left: var(--spacing);
+    list-style: none;
 
-        &::marker {
-            content: " ";
-        }
-
-        a {
-            text-decoration: none;
-        }
+    a {
+      text-decoration: none;
     }
+  }
 }
 
 @media (min-width: 1000px) {
-    a:hover {
-        text-decoration: underline;
-    }
+  a:hover {
+    text-decoration: underline;
+  }
 }
 
-p, .project-meta > div {
-    width: fit-content;
-    text-wrap: pretty;
-    max-width: 45rem;
+p,
+.project-meta > div {
+  width: fit-content;
+  text-wrap: pretty;
+  max-width: 45rem;
 }
 
 hr {
-    margin: 0.2rem -0rem 0 -0rem;
-    border-width: 2px;
-    border-style: dashed;
-    border-bottom: none;
-    border-color: var(--text-color);
+  margin: 0.2rem -0rem 0 -0rem;
+  border-width: 2px;
+  border-style: dashed;
+  border-bottom: none;
+  border-color: var(--text-color);
 }
 
 .hhrr {
-    margin: var(--spacing) 0;
+  margin: var(--spacing) 0;
 }
 
 .info-box {
-    padding: 0.7rem 2rem 0.7rem 0.7rem;
-    overflow-y: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    background-color: var(--background-color);
-    border-top: 2px solid black;
+  padding: 0.7rem 2rem 0.7rem 0.7rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background-color: var(--background-color);
+  border-top: 2px solid black;
 }
 
 .info-box::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 /* Content sections */
 .level-0 {
-    margin-left: 0;
+  margin-left: 0;
 }
 
 .level-1 {
-    margin-left: var(--spacing);
+  margin-left: var(--spacing);
 }
 
 .level-2 {
-    margin-left: 2rem;
+  margin-left: 2rem;
 }
 
 .intro-content p {
-    margin-left: 0;
+  margin-left: 0;
 }
 
 /* Imprint toggle */
 #impressum-btn {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 #impressum-btn::after {
-    content: " +";
+  content: " +";
 }
 
 #impressum-btn.open::after {
-    content: " -";
+  content: " -";
 }
 
 .imprint-container {
-    display: none;
+  display: none;
 }
 
 .imprint-container.open {
-    display: block;
+  display: block;
 }
 
 .projects-list {
-    a {
-        color: var(--text-color) !important;
-    }
+  a {
+    color: var(--text-color) !important;
+  }
 }
 
 #text-container {
-    position: fixed;
-    inset: 0;
-    right: auto;
-    width: 50vw;
-    height: 100vh;
-    z-index: 100;
+  position: fixed;
+  inset: 0;
+  right: auto;
+  width: 50vw;
+  height: 100vh;
+  z-index: 100;
 }
 
 #image-container {
-    position: fixed;
-    inset: 0;
-    left: auto;
-    width: 50vw;
-    height: 100vh;
-    display: flex;
-    overflow: hidden;
-    background-color: var(--image-background-color);
+  position: fixed;
+  inset: 0;
+  left: auto;
+  width: 50vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--image-background-color);
 }
 
 .curtain-column {
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    position: relative;
-    cursor: pointer;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
 }
 
 .curtain-column.cursor-prev {
-    cursor: w-resize;
+  cursor: w-resize;
 }
 
 .curtain-column.cursor-next {
-    cursor: e-resize;
+  cursor: e-resize;
 }
 
 .curtain-column img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* The second image box only appears on very wide screens (see the
    min-width: 1800px query below). */
 .curtain-column[data-column="right"] {
-    display: none;
+  display: none;
 }
 
 @media (min-width: 1900px) {
-    #text-container,
-    #project-detail-info {
-        width: 33.334vw !important;
-        max-width: 33.334vw;
-    }
+  #text-container,
+  #project-detail-info {
+    width: 33.334vw !important;
+    max-width: 33.334vw;
+  }
 
-    #image-container,
-    #project-detail-gallery-wrapper {
-        width: 66.667vw !important;
-    }
+  #image-container,
+  #project-detail-gallery-wrapper {
+    width: 66.667vw !important;
+  }
 
-    .curtain-column {
-        width: 50%;
-    }
+  .curtain-column {
+    width: 50%;
+  }
 
-    .curtain-column[data-column="right"] {
-        display: block;
-    }
+  .curtain-column[data-column="right"] {
+    display: block;
+  }
 }
 
 .curtain-column img.rotated {
-    width: 100vh;
-    height: 50vw;
-    transform: rotate(90deg) translateY(-100%);
-    transform-origin: top left;
+  width: 100vh;
+  height: 50vw;
+  transform: rotate(90deg) translateY(-100%);
+  transform-origin: top left;
 }
 
 .project-info {
-    display: none;
-    position: absolute;
-    top: 0;
-    right: 10%;
-    padding: 0.7rem .3rem .3rem .3rem;
-    background-color: var(--background-color);
-    border-top: 2px solid black;
-    cursor: pointer;
-    z-index: 20;
-    text-decoration: none;
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 10%;
+  padding: 0.7rem 0.3rem 0.3rem 0.3rem;
+  background-color: var(--background-color);
+  border-top: 2px solid black;
+  cursor: pointer;
+  z-index: 20;
+  text-decoration: none;
 }
 
 .project-info.visible {
-    display: block;
+  display: block;
 }
 
 /* toggle to disable detail pages*/
 .project-info.visible {
-    display: block;
+  display: block;
 }
 
 #project-detail {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 150;
-    background-color: var(--image-background-color);
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background-color: var(--image-background-color);
 }
 
 #project-detail.open {
-    display: flex;
+  display: flex;
 }
 
 #project-detail-info {
-    position: static;
-    width: 50vw;
-    max-width: 50vw;
-    height: 100vh;
-    flex: none;
+  position: static;
+  width: 50vw;
+  max-width: 50vw;
+  height: 100vh;
+  flex: none;
 }
 
 .project-meta {
-    h1 {
-        margin-bottom: .4rem;
-    }
+  h1 {
+    margin-bottom: 0.4rem;
+  }
 
-    div {
-        margin-bottom: .2rem;
-        text-wrap: pretty;
-        padding-left: var(--spacing);
-        text-indent: var(--neg-spacing);
-    }
+  div {
+    margin-bottom: 0.2rem;
+    text-wrap: pretty;
+    padding-left: var(--spacing);
+    text-indent: var(--neg-spacing);
+  }
 }
 
 .detail-back-btn {
-    display: block;
-    background: none;
-    border: none;
-    font: inherit;
-    font-size: 1rem;
-    line-height: 1;
-    padding: 0;
-    cursor: pointer;
-    color: inherit;
+  display: block;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
 }
 
 #project-detail-back {
-    margin-bottom: 0.5rem;
-    text-decoration: none;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
 
-    &:hover {
-        text-decoration: underline;
-    }
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 #project-detail-gallery-wrapper {
-    position: relative;
-    width: 50vw;
-    height: 100vh;
-    overflow: hidden;
-    flex: none;
+  position: relative;
+  width: 50vw;
+  height: 100vh;
+  overflow: hidden;
+  flex: none;
 }
 
 #project-detail-gallery {
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding: 1px;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1px;
 }
 
 #project-detail-gallery::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 #project-detail-first-image {
-    max-width: 900px;
+  max-width: 900px;
 }
 
 @media (min-width: 1700px) {
-    #project-detail-image-flow {
-        max-width: 1100px;
-        column-count: 2;
-        gap: 0;
-    }
+  #project-detail-image-flow {
+    max-width: 1100px;
+    column-count: 2;
+    gap: 0;
+  }
 }
 
 #project-detail-gallery img {
-    width: 100%;
-    display: block;
-    padding: 1px;
+  width: 100%;
+  display: block;
+  padding: 1px;
 }
 
 .image-filename {
-    max-width: calc(100% - var(--spacing));
-    position: absolute;
-    bottom: 0.5rem;
-    left: 0.5rem;
-    color: black;
-    pointer-events: none;
-    z-index: 10;
+  max-width: calc(100% - var(--spacing));
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  color: black;
+  pointer-events: none;
+  z-index: 10;
 }
 
 #grid {
-    pointer-events: none;
-    display: grid;
-    position: fixed;
-    inset: 0;
-    left: calc(50vw - 100px);
-    z-index: 100;
-    grid-template-columns: repeat(auto-fill, minmax(12px, 1fr));
-    grid-template-rows: repeat(auto-fill, minmax(18px, 1fr));
-    overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  position: fixed;
+  inset: 0;
+  left: calc(50vw - 100px);
+  z-index: 100;
+  grid-template-columns: repeat(auto-fill, minmax(12px, 1fr));
+  grid-template-rows: repeat(auto-fill, minmax(18px, 1fr));
+  overflow: hidden;
 }
 
 @media (max-width: 1000px) {
-    #text-container {
-        width: 100vw;
-    }
+  #text-container {
+    width: 100vw;
+  }
 
-    .info-box {
-        padding: var(--spacing) var(--spacing-lg) var(--spacing) var(--spacing);
-    }
+  .info-box {
+    padding: var(--spacing) var(--spacing-lg) var(--spacing) var(--spacing);
+  }
 
-    #image-container {
-        display: none;
-    }
+  #image-container {
+    display: none;
+  }
 
-    #grid {
-        display: block;
-    }
+  #grid {
+    display: block;
+  }
 
-    #project-detail.open {
-        flex-direction: column;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-    }
+  #project-detail.open {
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 
-    #project-detail-info {
-        width: 100vw;
-        max-width: 100vw;
-        height: auto;
-        overflow-y: visible;
-        flex: none;
-    }
+  #project-detail-info {
+    width: 100vw;
+    max-width: 100vw;
+    height: auto;
+    overflow-y: visible;
+    flex: none;
+  }
 
-    #project-detail-gallery-wrapper {
-        position: static;
-        width: 100vw;
-        height: auto;
-        overflow: visible;
-        flex: none;
-    }
+  #project-detail-gallery-wrapper {
+    position: static;
+    width: 100vw;
+    height: auto;
+    overflow: visible;
+    flex: none;
+  }
 
-    #project-detail-gallery {
-        height: auto;
-        overflow-y: visible;
-    }
+  #project-detail-gallery {
+    height: auto;
+    overflow-y: visible;
+  }
 }
