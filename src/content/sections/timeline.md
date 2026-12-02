@@ -9,6 +9,7 @@ and designer, please visit:<br/>
 
 Exhibitions:
 
+- Not Pulp, but Public Fiction, _Arts of the Working Class Communal Space, Berlin_ 2026
 - In the same ~~boat~~ storm, _MS Dauerwelle, Breminale, Bremen_, 2026
 - Hochschultage _HfK Bremen, Halle 1_, 2025
 - Call Me #6, _Wartenau 16, Hamburg_, 2022
